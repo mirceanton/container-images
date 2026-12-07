@@ -2,7 +2,7 @@ DATE = formatdate("YYYY.MM.DD", timestamp())
 variable "GIT_SHA" {}
 variable "VERSION" {
     # renovate: datasource=github-releases depName=storytold/wordcraft
-    default = "0.19.1"
+    default = "0.20.1"
 }
 
 target "default" {
