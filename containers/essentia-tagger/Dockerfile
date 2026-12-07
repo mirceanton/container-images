@@ -3,7 +3,7 @@
 # ===============================================================================
 # Source stage — clone the upstream project at a pinned revision
 # ===============================================================================
-FROM alpine:3.24 AS downloader
+FROM alpine:3.25 AS downloader
 SHELL ["/bin/ash", "-o", "pipefail", "-c"]
 ARG ESSENTIA_TAGGER_REV
 
