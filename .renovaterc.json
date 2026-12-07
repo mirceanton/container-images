@@ -3,6 +3,11 @@
   "extends": ["github>mirceanton/renovate-config//default.json5"],
   "packageRules": [
     {
+      "description": "Release-age cooldown is enforced downstream by image consumers, not in this build repo",
+      "matchPackageNames": ["*"],
+      "minimumReleaseAge": null
+    },
+    {
       "description": "Carbon only works with Node 18, pin the base image",
       "matchFileNames": ["containers/carbon/Dockerfile"],
       "matchDepNames": ["node"],
