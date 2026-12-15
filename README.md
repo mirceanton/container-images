@@ -9,7 +9,7 @@ Monorepo for various container images.
 | [actions-runner](https://ghcr.io/mirceanton/actions-runner) | Custom GHA runner image for my org.    | [README](./containers/actions-runner/README.md) |
 | [carbon](https://ghcr.io/mirceanton/carbon)                 | Self-hosted carbon.now.sh              | [README](./containers/carbon/README.md)         |
 | [filmcraft](https://ghcr.io/mirceanton/filmcraft)           | Headless NLE video editor + MCP server | [README](./containers/filmcraft/README.md)      |
-| [kagent-python](https://ghcr.io/mirceanton/kagent-python)   | kagent ADK runtime + Python 3 and uv   | [README](./containers/kagent-python/README.md)  |
+| [kagent-python](https://ghcr.io/mirceanton/kagent-python)   | kagent runtime + Python, uv, GitOps tools | [README](./containers/kagent-python/README.md)  |
 | [zfs-exporter](https://ghcr.io/mirceanton/zfs-exporter)     | Prometheus exporter for ZFS metrics    | [README](./containers/zfs-exporter/README.md)   |
 
 ## Quick Start
