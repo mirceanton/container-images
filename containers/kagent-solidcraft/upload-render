@@ -1,0 +1,62 @@
+#!/bin/bash
+set -euo pipefail
+
+# ------------------------------------------------------------------------------
+# upload-render — upload a render image to the a2a-harness render-ingest endpoint
+# and print the returned presigned URL.
+#
+# Usage: upload-render <image-path> [caption]
+#
+# Environment:
+#   HARNESS_BASE_URL     Base URL of the harness API (default: https://harness.home.mirceanton.com)
+#   HARNESS_RENDER_TOKEN Bearer token for auth (default: placeholder __HARNESS_RENDER_TOKEN__;
+#                        the sandbox egress gateway injects the real token at runtime)
+# ------------------------------------------------------------------------------
+
+HARNESS_BASE_URL="${HARNESS_BASE_URL:-https://harness.home.mirceanton.com}"
+HARNESS_RENDER_TOKEN="${HARNESS_RENDER_TOKEN:-__HARNESS_RENDER_TOKEN__}"
+
+if [ $# -lt 1 ]; then
+    echo "Usage: upload-render <image-path> [caption]" >&2
+    exit 2
+fi
+
+IMAGE_PATH="$1"
+CAPTION="${2:-}"
+
+if [ ! -f "$IMAGE_PATH" ]; then
+    echo "Error: file not found: ${IMAGE_PATH}" >&2
+    exit 1
+fi
+
+# POST the file as multipart form field "file".
+# Capture both the body and the HTTP status code.
+response="$(curl -sS -w '\n%{http_code}' \
+    -X POST "${HARNESS_BASE_URL}/api/renders" \
+    -H "Authorization: Bearer ${HARNESS_RENDER_TOKEN}" \
+    -F "file=@${IMAGE_PATH}")"
+
+# The last line is the HTTP status code.
+http_code="$(echo "$response" | tail -n1)"
+body="$(echo "$response" | sed '$d')"
+
+if [ "$http_code" -lt 200 ] || [ "$http_code" -ge 300 ]; then
+    echo "Upload failed with HTTP ${http_code}: ${body}" >&2
+    exit 1
+fi
+
+# Extract .url from the JSON response.
+url="$(echo "$body" | jq -r '.url')"
+
+if [ -z "$url" ] || [ "$url" = "null" ]; then
+    echo "Error: no .url field in response: ${body}" >&2
+    exit 1
+fi
+
+echo "$url"
+
+if [ -n "$CAPTION" ]; then
+    echo "![${CAPTION}](${url})"
+else
+    echo "![render](${url})"
+fi

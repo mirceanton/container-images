@@ -10,6 +10,7 @@ Monorepo for various container images.
 | [carbon](https://ghcr.io/mirceanton/carbon)                 | Self-hosted carbon.now.sh              | [README](./containers/carbon/README.md)         |
 | [filmcraft](https://ghcr.io/mirceanton/filmcraft)           | Headless NLE video editor + MCP server | [README](./containers/filmcraft/README.md)      |
 | [kagent-python](https://ghcr.io/mirceanton/kagent-python)   | kagent runtime + Python, uv, GitOps tools | [README](./containers/kagent-python/README.md)  |
+| [kagent-solidcraft](https://ghcr.io/mirceanton/kagent-solidcraft) | kagent runtime + SolidCraft CLI for headless 3D modeling | [README](./containers/kagent-solidcraft/README.md) |
 | [zfs-exporter](https://ghcr.io/mirceanton/zfs-exporter)     | Prometheus exporter for ZFS metrics    | [README](./containers/zfs-exporter/README.md)   |
 
 ## Quick Start
