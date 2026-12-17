@@ -8,7 +8,7 @@ variable "KAGENT_VERSION" {
 
 variable "UV_VERSION" {
     # renovate: datasource=github-releases depName=astral-sh/uv
-    default = "0.13.17"
+    default = "0.14.0"
 }
 
 variable "YQ_VERSION" {
