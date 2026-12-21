@@ -1,0 +1,8 @@
+#!/bin/sh
+set -eu
+
+if [ -r /var/run/github/token ]; then
+    export GH_TOKEN
+    GH_TOKEN=$(cat /var/run/github/token)
+fi
+exec /usr/bin/gh "$@"
