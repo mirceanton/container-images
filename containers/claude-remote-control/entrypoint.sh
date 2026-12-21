@@ -2,9 +2,6 @@
 set -eu
 
 mkdir -p "$HOME" "$MISE_DATA_DIR" "$MISE_CACHE_DIR" "$MISE_STATE_DIR"
-if [ ! -e /workspace/CLAUDE.md ]; then
-    cp /usr/local/share/claude-remote-control/CLAUDE.md /workspace/CLAUDE.md
-fi
 
 # Onboarding requires a TTY. Leave the pod available for kubectl exec until
 # the user has logged in, trusted /workspace and accepted Remote Control.

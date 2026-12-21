@@ -21,11 +21,9 @@ outages is subject to Claude Code's own limits.
 
 ## GitHub
 
-Mount a refreshed GitHub App installation token at `/var/run/github/token`.
-The Git credential helper and the `gh` wrapper read it for each invocation;
-they never need the GitHub App's private key. The token grants whatever
-permissions the App's installation has, so repository access and branch
-protections must be configured on GitHub. HTTPS Git remotes are supported.
+Git and `gh` are installed, but GitHub authentication and Git author identity
+are not configured by the image. Configure them separately if needed, or use
+an MCP server for GitHub operations.
 
 ## Parallel sessions
 

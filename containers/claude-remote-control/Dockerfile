@@ -11,14 +11,10 @@ RUN apt-get update \
     && npm install --global "@anthropic-ai/claude-code@${CLAUDE_VERSION}" \
     && curl -fsSL "https://github.com/jdx/mise/releases/download/v${MISE_VERSION}/install.sh" -o /tmp/install-mise.sh \
     && MISE_VERSION="v${MISE_VERSION}" MISE_INSTALL_PATH=/usr/local/bin/mise sh /tmp/install-mise.sh \
-    && rm /tmp/install-mise.sh \
-    && git config --system credential.https://github.com.helper /usr/local/bin/github-credential \
-    && git config --system user.name 'mr-borboto[bot]' \
-    && git config --system user.email 'mr-borboto[bot]@users.noreply.github.com'
+    && rm /tmp/install-mise.sh
 
-COPY entrypoint.sh github-credential gh /usr/local/bin/
-COPY CLAUDE.md /usr/local/share/claude-remote-control/CLAUDE.md
-RUN chmod 755 /usr/local/bin/entrypoint.sh /usr/local/bin/github-credential /usr/local/bin/gh
+COPY entrypoint.sh /usr/local/bin/
+RUN chmod 755 /usr/local/bin/entrypoint.sh
 
 ENV HOME=/workspace/.home \
     MISE_DATA_DIR=/mise/data \
