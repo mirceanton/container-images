@@ -3,6 +3,8 @@ FROM node:22-bookworm
 ARG CLAUDE_VERSION=2.1.353
 ARG MISE_VERSION=2026.12.14
 
+# Keep Debian packages current on rebuild, as with the other images.
+# hadolint ignore=DL3008
 RUN apt-get update \
     && apt-get install -y --no-install-recommends ca-certificates curl gh git \
     && rm -rf /var/lib/apt/lists/* \
