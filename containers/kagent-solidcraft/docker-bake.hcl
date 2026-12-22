@@ -8,7 +8,7 @@ variable "KAGENT_VERSION" {
 
 variable "SOLIDCRAFT_VERSION" {
     # renovate: datasource=github-releases depName=tangency-labs/solidcraft
-    default = "0.69.1"
+    default = "0.69.2"
 }
 
 target "default" {
