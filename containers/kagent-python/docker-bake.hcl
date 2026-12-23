@@ -3,7 +3,7 @@ variable "GIT_SHA" {}
 
 variable "KAGENT_VERSION" {
     # renovate: datasource=docker depName=ghcr.io/kagent-dev/kagent/golang-adk
-    default = "1.1.0"
+    default = "1.1.1"
 }
 
 variable "UV_VERSION" {
