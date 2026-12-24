@@ -4,12 +4,15 @@ Monorepo for various container images.
 
 ## Available Images
 
-| Image                                                       | Description                            | Documentation                                   |
-| ------------------------------------------------------------ | -------------------------------------- | ----------------------------------------------- |
-| [actions-runner](https://ghcr.io/mirceanton/actions-runner) | Custom GHA runner image for my org.    | [README](./containers/actions-runner/README.md) |
-| [carbon](https://ghcr.io/mirceanton/carbon)                 | Self-hosted carbon.now.sh              | [README](./containers/carbon/README.md)         |
-| [filmcraft](https://ghcr.io/mirceanton/filmcraft)           | Headless NLE video editor + MCP server | [README](./containers/filmcraft/README.md)      |
-| [zfs-exporter](https://ghcr.io/mirceanton/zfs-exporter)     | Prometheus exporter for ZFS metrics    | [README](./containers/zfs-exporter/README.md)   |
+| Image                                                       | Description                         | Documentation                                   |
+| ----------------------------------------------------------- | ----------------------------------- | ----------------------------------------------- |
+| [actions-runner](https://ghcr.io/mirceanton/actions-runner) | Custom GHA runner image for my org. | [README](./containers/actions-runner/README.md) |
+| [carbon](https://ghcr.io/mirceanton/carbon)                 | Self-hosted carbon.now.sh           | [README](./containers/carbon/README.md)         |
+| [deckcraft-web](https://ghcr.io/mirceanton/deckcraft-web)   | DeckCraft web app served via nginx  | [README](./containers/deckcraft-web/README.md)  |
+| [figcraft-web](https://ghcr.io/mirceanton/figcraft-web)     | FigCraft web app served via nginx   | [README](./containers/figcraft-web/README.md)   |
+| [gridcraft-web](https://ghcr.io/mirceanton/gridcraft-web)   | GridCraft web app served via nginx  | [README](./containers/gridcraft-web/README.md)  |
+| [solidcraft-web](https://ghcr.io/mirceanton/solidcraft-web) | SolidCraft web app served via nginx | [README](./containers/solidcraft-web/README.md) |
+| [wordcraft-web](https://ghcr.io/mirceanton/wordcraft-web)   | WordCraft web app served via nginx  | [README](./containers/wordcraft-web/README.md)  |
 
 ## Quick Start
 
