@@ -31,7 +31,7 @@ jobs:
 
       - name: Find Containers
         id: discover
-        uses: mirceanton/action-folder-matrix@22844fe248dca4aedd0514df55e3f0a54bddd941 # v3.0.15
+        uses: mirceanton/action-folder-matrix@68ae122d44d4dba936ca0ea7fe95be4d835c6885 # v3.0.16
         with:
           path: ./containers
           changed-only: ${{ github.event_name != 'workflow_dispatch' }}
